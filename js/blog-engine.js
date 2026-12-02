@@ -6,11 +6,11 @@
 
 window.BLOG_ARTICLES_DATA = {
   "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia": {
-    title: ">-",
+    title: "Aplazan radicación de ponencia de la Ley de Rescate Fiscal mientras ajustan puntos clave en el Congreso",
     slug: "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia",
     date: "2026-12-02",
     category: "Impuestos",
-    summary: ">-",
+    summary: "Se aplaza ponencia de la Ley de Rescate Fiscal en el Congreso; MinHacienda descarta renta a salarios de $3,5 millones y protege la canasta familiar.",
     body: `La discusión sobre la Ley de Rescate Fiscal en Colombia atraviesa horas clave en el Congreso. Tras las conversaciones adelantadas entre el Gobierno nacional y las comisiones económicas conjuntas, la radicación de la ponencia para primer debate se aplazó para este miércoles 2 de diciembre de 2026 debido a diferencias persistentes frente a algunos ajustes tributarios.
 
 Puntos clave de la negociación y cambios discutidos Durante los encuentros entre el Ministerio de Hacienda, el Gobierno y los congresistas ponentes se han revisado varios componentes del proyecto orientado a atender las necesidades fiscales del país:

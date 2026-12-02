@@ -6,11 +6,11 @@
 
 window.BLOG_DATA = [
   {
-    title: ">-",
+    title: "Aplazan radicación de ponencia de la Ley de Rescate Fiscal mientras ajustan puntos clave en el Congreso",
     slug: "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia",
     date: "2026-12-02",
     category: "Impuestos",
-    summary: ">-",
+    summary: "Se aplaza ponencia de la Ley de Rescate Fiscal en el Congreso; MinHacienda descarta renta a salarios de $3,5 millones y protege la canasta familiar.",
     file: "content/blog/aplazan-radicacion-de-ponencia-de-la-ley-de-rescate-fiscal-mientras-ajustan-puntos-clave-en-el-congreso.md"
   },
   {
