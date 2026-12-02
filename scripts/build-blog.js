@@ -258,7 +258,7 @@ console.log('✅  content/blog-index.json actualizado');
 // ─── 4. sitemap.xml ───────────────────────────────────────────────────────────
 
 const blogUrls = mdFiles.map(a => `  <url>
-    <loc>${BASE_URL}/blog/${a.slug}</loc>
+    <loc>${BASE_URL}/blog/${a.slug}/</loc>
     <lastmod>${a.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -325,5 +325,146 @@ ${blogUrls}
 
 fs.writeFileSync(SITEMAP_XML, sitemapXml, 'utf8');
 console.log('✅  sitemap.xml actualizado');
+
+// ─── 5. Páginas estáticas blog/<slug>/index.html ──────────────────────────────
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatDateEs(dateStr) {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-');
+  if (parts.length === 3) {
+    const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const y = parts[0];
+    const m = months[parseInt(parts[1], 10) - 1] || '';
+    const d = parseInt(parts[2], 10);
+    return `${d} de ${m} de ${y}`;
+  }
+  return dateStr;
+}
+
+function renderMarkdownStatic(markdownText) {
+  if (!markdownText) return '';
+  let html = markdownText.replace(/\r\n/g, '\n');
+  html = html.replace(/^(?:---|\*\*\*|___)\s*$/gm, '<hr>');
+  html = html.replace(/^#### (.*?)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.*?)$/gm, '<h2>$1</h2>');
+  html = html.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/^\s*\d+\.\s+(.*?)$/gm, '<li class="blog-ol-item">$1</li>');
+  html = html.replace(/^\s*[-*]\s+(.*?)$/gm, '<li class="blog-ul-item">$1</li>');
+  html = html.replace(/((?:<li class="blog-ol-item">.*?<\/li>\s*)+)/g, '<ol>$1</ol>');
+  html = html.replace(/((?:<li class="blog-ul-item">.*?<\/li>\s*)+)/g, '<ul>$1</ul>');
+  html = html.replace(/ class="blog-ol-item"/g, '').replace(/ class="blog-ul-item"/g, '');
+
+  const blocks = html.split(/\n{2,}/);
+  return blocks.map(block => {
+    block = block.trim();
+    if (!block) return '';
+    if (/^<(?:h[1-6]|ul|ol|li|hr|div|blockquote|p)/i.test(block)) {
+      return block;
+    }
+    return `<p>${block.replace(/\n/g, '<br>')}</p>`;
+  }).filter(Boolean).join('\n\n');
+}
+
+const BLOG_OUT_DIR = path.join(ROOT, 'blog');
+mdFiles.forEach(a => {
+  const articleDir = path.join(BLOG_OUT_DIR, a.slug);
+  fs.mkdirSync(articleDir, { recursive: true });
+  const canonical = `${BASE_URL}/blog/${a.slug}/`;
+  const titleEsc = escapeHtml(a.title);
+  const descEsc = escapeHtml(a.summary);
+  const catEsc = escapeHtml(a.category || 'Actualidad Tributaria');
+  const bodyHtml = renderMarkdownStatic(a.body);
+
+  const staticHtml = `<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${titleEsc} | Asesoría CT</title>
+  <meta name="description" content="${descEsc}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${titleEsc} | Asesoría CT">
+  <meta property="og:description" content="${descEsc}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:site_name" content="Asesoría CT">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/blog.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="Inicio Asesoría CT">
+        <img src="/imagenes/logo-asesoria-ct.png" alt="Asesoría CT - Contaduría Pública y Asesoría Tributaria" class="logo-img">
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link">Inicio</a></li>
+          <li><a href="/servicios.html" class="nav-link">Servicios</a></li>
+          <li><a href="/quienes-somos.html" class="nav-link">Quiénes Somos</a></li>
+          <li><a href="/blog.html" class="nav-link active">Blog</a></li>
+          <li><a href="/contacto.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <article class="article-single-container">
+      <div class="container">
+        <a href="/blog.html" class="btn-back-blog">← Volver al listado del Blog</a>
+        <header class="article-single-header">
+          <div class="article-single-meta">
+            <span class="blog-category-badge">${catEsc}</span>
+            <time class="blog-card-date" datetime="${escapeHtml(a.date)}">${escapeHtml(formatDateEs(a.date))}</time>
+          </div>
+          <h1 class="article-single-title">${titleEsc}</h1>
+        </header>
+        <div class="article-single-body">
+          ${bodyHtml}
+        </div>
+        <aside class="article-cta-box" aria-label="Asesoría personalizada">
+          <h2>¿Necesitas asesoría contable o tributaria sobre este tema?</h2>
+          <p>En Asesoría CT acompañamos a pymes y empresas en Medellín, Antioquia y toda Colombia en planeación tributaria ante la DIAN.</p>
+          <a href="/contacto.html" class="btn-primary">Agendar asesoría</a>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Asesoría CT. Todos los derechos reservados. | <a href="/">Inicio</a> · <a href="/servicios.html">Servicios</a> · <a href="/blog.html">Blog</a> · <a href="/contacto.html">Contacto</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(articleDir, 'index.html'), staticHtml, 'utf8');
+});
+console.log(`✅  ${mdFiles.length} páginas estáticas generadas en blog/<slug>/index.html`);
 
 console.log(`\n🎉 Build completo: ${mdFiles.length} artículos procesados.`);

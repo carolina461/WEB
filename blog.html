@@ -359,7 +359,7 @@
             <p class="blog-card-summary">${article.summary}</p>
           </div>
           <div>
-            <a href="blog.html?slug=${encodeURIComponent(article.slug)}" class="blog-card-link" onclick="event.stopPropagation(); navigateToArticle('${article.slug}', event);">
+            <a href="blog/${encodeURIComponent(article.slug)}/" class="blog-card-link" onclick="event.stopPropagation();">
               <span>Leer artículo completo</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
@@ -378,7 +378,7 @@
       const schemaEl = document.getElementById('blogSchema');
 
       if (article && slug) {
-        const articleUrl = `https://asesoriact.com/blog/${slug}`;
+        const articleUrl = `https://asesoriact.com/blog/${slug}/`;
         if (canonicalEl) canonicalEl.setAttribute('href', articleUrl);
         if (ogUrlEl) ogUrlEl.setAttribute('content', articleUrl);
         if (ogTitleEl) ogTitleEl.setAttribute('content', `${article.title} | Blog Asesoría CT`);

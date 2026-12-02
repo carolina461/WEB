@@ -431,7 +431,7 @@
 
       const articles = window.getBlogArticles().slice(0, 3);
       container.innerHTML = articles.map(article => `
-        <article class="blog-card" onclick="window.location.href='blog.html?slug=${encodeURIComponent(article.slug)}'" style="cursor: pointer;">
+        <article class="blog-card" onclick="window.location.href='blog/${encodeURIComponent(article.slug)}/'" style="cursor: pointer;">
           <div>
             <div class="blog-card-meta">
               <span class="blog-category-badge">${article.category}</span>
@@ -441,7 +441,7 @@
             <p class="blog-card-summary">${article.summary}</p>
           </div>
           <div>
-            <a href="blog.html?slug=${encodeURIComponent(article.slug)}" class="blog-card-link" onclick="event.stopPropagation();">
+            <a href="blog/${encodeURIComponent(article.slug)}/" class="blog-card-link" onclick="event.stopPropagation();">
               <span>Leer artículo completo</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
