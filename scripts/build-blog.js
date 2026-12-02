@@ -49,8 +49,20 @@ function parseFrontMatter(raw) {
       currentKey = keyMatch[1];
       let val = keyMatch[2].trim();
 
-      // Quoted string with possible continuation
-      if ((val.startsWith('"') || val.startsWith("'")) && !val.endsWith(val[0])) {
+      // YAML block scalar (>-, >, |-, |, >+, |+)
+      if (/^[>|][+-]?$/.test(val)) {
+        const isFolded = val.startsWith('>');
+        const blockLines = [];
+        while (i + 1 < lines.length && (lines[i + 1].match(/^\s+/) || lines[i + 1].trim() === '')) {
+          i++;
+          blockLines.push(lines[i].trim());
+        }
+        result[currentKey] = isFolded
+          ? blockLines.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
+          : blockLines.join('\n').trim();
+        currentKey = null;
+        multilineValue = '';
+      } else if ((val.startsWith('"') || val.startsWith("'")) && !val.endsWith(val[0])) {
         // Multi-line quoted value
         const quote = val[0];
         multilineValue = val.slice(1);
@@ -410,15 +422,14 @@ mdFiles.forEach(a => {
   <link rel="shortcut icon" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/blog.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="/" class="brand-logo" aria-label="Inicio Asesoría CT">
-        <img src="/imagenes/logo-asesoria-ct.png" alt="Asesoría CT - Contaduría Pública y Asesoría Tributaria" class="logo-img">
+        <img src="/imagenes/LOGO_CT_DORADO_CLARO.png" alt="Logo Asesoría CT" width="50" height="50">
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <ul class="nav-list">
