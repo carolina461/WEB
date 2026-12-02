@@ -6,6 +6,14 @@
 
 window.BLOG_DATA = [
   {
+    title: ">-",
+    slug: "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia",
+    date: "2026-12-02",
+    category: "Impuestos",
+    summary: ">-",
+    file: "content/blog/aplazan-radicacion-de-ponencia-de-la-ley-de-rescate-fiscal-mientras-ajustan-puntos-clave-en-el-congreso.md"
+  },
+  {
     title: "Subsidios de vivienda no están gravados con el impuesto sobre la renta",
     slug: "dian-reconsidera-doctrina-subsidio-de-vivienda-renta",
     date: "2026-11-25",
@@ -60,14 +68,6 @@ window.BLOG_DATA = [
     category: "Impuestos",
     summary: "Descubre cómo elegir el periodo fiscal de IVA correcto y optimizar tus retenciones en la fuente para no desfinanciar tu negocio.",
     file: "content/blog/planeacion-iva-bimestral-cuatrimestral-flujo-caja.md"
-  },
-  {
-    title: ">-",
-    slug: "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia",
-    date: "02/12/2026",
-    category: "Impuestos",
-    summary: ">-",
-    file: "content/blog/aplazan-radicacion-de-ponencia-de-la-ley-de-rescate-fiscal-mientras-ajustan-puntos-clave-en-el-congreso.md"
   }
 ];
 
