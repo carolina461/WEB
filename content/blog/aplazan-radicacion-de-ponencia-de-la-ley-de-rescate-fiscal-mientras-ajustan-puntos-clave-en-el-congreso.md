@@ -3,6 +3,7 @@ title: >-
   Aplazan radicación de ponencia de la Ley de Rescate Fiscal mientras ajustan
   puntos clave en el Congreso
 slug: aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia
+date: 02/12/2026
 category: Impuestos
 summary: >-
   Se aplaza ponencia de la Ley de Rescate Fiscal en el Congreso; MinHacienda
