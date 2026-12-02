@@ -34,6 +34,12 @@
 
   <!-- Articulos del Blog -->
   <url>
+    <loc>https://asesoriact.com/blog/aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://asesoriact.com/blog/dian-reconsidera-doctrina-subsidio-de-vivienda-renta/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
