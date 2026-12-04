@@ -6,6 +6,14 @@
 
 window.BLOG_DATA = [
   {
+    title: "Ley de Rescate Económico pasa a último debate tras aprobación en comisiones económicas en Colombia",
+    slug: "ley-de-rescate-economico-pasa-ultimo-debate-colombia",
+    date: "2026-12-04",
+    category: "Impuestos",
+    summary: "Ley de Rescate Económico supera debate en comisiones económicas y pasa a último debate. Claves en renta, IVA y salud para su empresa.",
+    file: "content/blog/ley-de-rescate-economico-pasa-a-ultimo-debate-tras-aprobacion-en-comisiones-economicas-en-colombia.md"
+  },
+  {
     title: "Aplazan radicación de ponencia de la Ley de Rescate Fiscal mientras ajustan puntos clave en el Congreso",
     slug: "aplazan-radicacion-ponencia-ley-de-rescate-fiscal-congreso-colombia",
     date: "2026-12-02",
