@@ -6,6 +6,14 @@
 
 window.BLOG_DATA = [
   {
+    title: "Ley 2646 de 2026: efectos en IVA comercial y pago diferido para microempresas",
+    slug: "ley-2646-de-2026-iva-comercial-pago-diferido-microempresas-colombia",
+    date: "30/12/2026",
+    category: "Impuestos",
+    summary: "Ley 2646 de 2026 reordena el IVA en 2027: pago diferido para microempresas, cambios en tecnología y reglas para compras externas.",
+    file: "content/blog/ley-2646-de-2026-efectos-en-iva-comercial-y-pago-diferido-para-microempresas.md"
+  },
+  {
     title: "Cámara aprueba la Ley de Rescate Económico y pasa a conciliación antes del 21 de diciembre",
     slug: "camara-aprueba-ley-de-rescate-economico-conciliacion-diciembre-2026",
     date: "2026/12/19",
