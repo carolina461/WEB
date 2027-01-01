@@ -8,7 +8,7 @@ window.BLOG_ARTICLES_DATA = {
   "ley-2646-de-2026-iva-comercial-pago-diferido-microempresas-colombia": {
     title: "Ley 2646 de 2026: efectos en IVA comercial y pago diferido para microempresas",
     slug: "ley-2646-de-2026-iva-comercial-pago-diferido-microempresas-colombia",
-    date: "30/12/2026",
+    date: "2026/12/30",
     category: "Impuestos",
     summary: "Ley 2646 de 2026 reordena el IVA en 2027: pago diferido para microempresas, cambios en tecnología y reglas para compras externas.",
     body: `La sanción de la Ley 2646 de 2026 —confirmada el 24 de diciembre de 2026— abre una etapa de ajustes operativos en el impuesto sobre las ventas que impacta directamente a almacenes, comercio electrónico y microempresas en Colombia.
