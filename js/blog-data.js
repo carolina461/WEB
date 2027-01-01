@@ -6,6 +6,14 @@
 
 window.BLOG_DATA = [
   {
+    title: "UVT 2027 en $55.673: cómo reconfigurar retenciones y bases desde hoy",
+    slug: "uvt-2027-55673-retenciones-bases-tributarias-colombia",
+    date: "2027-01-01",
+    category: "DIAN",
+    summary: "Con la UVT 2027 en $55.673 (Resolución DIAN 000045 de 2026), cambian desde hoy bases mínimas de retención, topes y sanciones en Colombia.",
+    file: "content/blog/uvt-2027-en-55-673-como-reconfigurar-retenciones-y-bases-desde-hoy.md"
+  },
+  {
     title: "Ley 2646 de 2026: efectos en IVA comercial y pago diferido para microempresas",
     slug: "ley-2646-de-2026-iva-comercial-pago-diferido-microempresas-colombia",
     date: "2026/12/30",
